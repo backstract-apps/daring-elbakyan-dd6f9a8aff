@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: daring-elbakyan-dd6f9a8aff-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-7f7a42-coll-68225fd7fdd14f32b4567ead3e1e87a9/ # e.g. /infallible-naveen-... daring-elbakyan-dd6f9a8aff/
+  scaleTargetRef:
+    name: daring-elbakyan-dd6f9a8aff-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: daring-elbakyan-dd6f9a8aff-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
